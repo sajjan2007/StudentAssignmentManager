@@ -1,0 +1,69 @@
+
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.studentassignmentmanager.ui.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard">
+
+        <action
+            android:id="@+id/action_dashboard_to_list"
+            app:destination="@id/assignmentListFragment" />
+
+        <action
+            android:id="@+id/action_dashboard_to_add"
+            app:destination="@id/addAssignmentFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/assignmentListFragment"
+        android:name="com.example.studentassignmentmanager.ui.AssignmentListFragment"
+        android:label="Assignment List"
+        tools:layout="@layout/fragment_assignment_list">
+
+        <action
+            android:id="@+id/action_list_to_add"
+            app:destination="@id/addAssignmentFragment" />
+
+        <action
+            android:id="@+id/action_list_to_detail"
+            app:destination="@id/assignmentDetailFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/addAssignmentFragment"
+        android:name="com.example.studentassignmentmanager.ui.AddAssignmentFragment"
+        android:label="Add Assignment"
+        tools:layout="@layout/fragment_add_assignment">
+
+        <argument
+            android:name="assignmentId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/assignmentDetailFragment"
+        android:name="com.example.studentassignmentmanager.ui.AssignmentDetailFragment"
+        android:label="Assignment Details"
+        tools:layout="@layout/fragment_assignment_detail">
+
+        <argument
+            android:name="assignmentId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_detail_to_edit"
+            app:destination="@id/addAssignmentFragment" />
+
+    </fragment>
+
+</navigation>
